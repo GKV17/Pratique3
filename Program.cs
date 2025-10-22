@@ -59,26 +59,16 @@ public abstract class Food : IDisposable
     public string Name { get; }
     public Weight Weight { get; protected set; }
 
-    protected Food(string name, Weight weight)
-    {
-        Name = name;
-    } //=> (Name, Weight) = (name, weight);
+    protected Food(string name, Weight weight)=> (Name, Weight) = (name, weight);
 
-    public void Deconstruct(out string name, out Weight weight)
-    {
-        name = Name;
-        weight = Weight;
-    } //=> (name, weight) = (Name, Weight);
+    public void Deconstruct(out string name, out Weight weight)=> (name, weight) = (Name, Weight);
 
     public virtual void Dispose()
     {
         Console.WriteLine($"{Name} a ete ajouter");
     } //=> Console.WriteLine($" {Name} a été jeté");
 
-    public override string ToString()
-    {
-        return $"{Name} {Weight}";
-    } //=> $"{Name} ({Weight})";
+    public override string ToString() => $"{Name} ({Weight})";
 }
 
 // 4. Classe Pizza
